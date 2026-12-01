@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #eef2ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0002;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4338ca;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: gray;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 7px;
+            background: #4f46e5;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3730a3;
+        }
+
+        .reset {
+            background: #64748b;
+            margin-top: 10px;
+        }
+
+        .result {
+            display: none;
+            background: #eef2ff;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .result h2 {
+            color: #4338ca;
+            margin-bottom: 10px;
+        }
+
+        .result p {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>BMI Calculator</h1>
+
+    <p class="subtitle">
+        Calculate Your Body Mass Index
+    </p>
+
+    <label>Enter Your Weight (KG)</label>
+    <input type="number" id="weight" placeholder="Example: 70">
+
+    <label>Enter Your Height (CM)</label>
+    <input type="number" id="height" placeholder="Example: 170">
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <button class="reset" onclick="resetBMI()">Reset</button>
+
+    <div class="result" id="result">
+
+        <h2>Your BMI Result</h2>
+
+        <p>BMI: <strong id="bmiValue">0</strong></p>
+
+        <p>Category: <strong id="category">---</strong></p>
+
+    </div>
+
+</div>
+
+<script>
+
+function calculateBMI() {
+
+    let weight = Number(document.getElementById("weight").value);
+
+    let height = Number(document.getElementById("height").value);
+
+    if (!Number.isFinite(weight) || !Number.isFinite(height) ||
+        weight <= 0 || height <= 0) {
+
+        alert("Please enter valid weight and height!");
+
+        return;
+    }
+
+    let heightInMeter = height / 100;
+
+    let bmi = weight / (heightInMeter * heightInMeter);
+
+    let category;
+
+    if (bmi < 18.5) {
+        category = "Underweight";
+    }
+    else if (bmi < 25) {
+        category = "Normal Weight";
+    }
+    else if (bmi < 30) {
+        category = "Overweight";
+    }
+    else {
+        category = "Obese";
+    }
+
+    document.getElementById("bmiValue").innerText =
+        bmi.toFixed(2);
+
+    document.getElementById("category").innerText =
+        category;
+
+    document.getElementById("result").style.display = "block";
+
+}
+
+function resetBMI() {
+
+    document.getElementById("weight").value = "";
+
+    document.getElementById("height").value = "";
+
+    document.getElementById("bmiValue").innerText = "0";
+
+    document.getElementById("category").innerText = "---";
+
+    document.getElementById("result").style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
